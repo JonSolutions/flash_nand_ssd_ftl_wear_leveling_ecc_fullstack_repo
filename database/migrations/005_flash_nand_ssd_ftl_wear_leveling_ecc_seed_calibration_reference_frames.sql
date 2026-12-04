@@ -38,3 +38,5 @@ CREATE INDEX IF NOT EXISTS idx_multi_tenant_sr_io_reg_gate
     WHERE interlock_tripped = TRUE;
 
 CREATE OR REPLACE VIEW nand_ftl_core.vw_multi_tenant_sr_iov_virtua_stats AS
+SELECT
+    session_id,
