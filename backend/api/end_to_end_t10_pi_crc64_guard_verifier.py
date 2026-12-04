@@ -45,3 +45,15 @@ class EndToEndT10PiCrc64GuardVerifierSampleFrame:
     sequence_no: int
     timestamp_sec: float
     write_amplification_waf: float = 1.3800
+    raw_bit_error_rber_ppm: float = 420.0000
+    p99_99_read_latency_us: float = 68.0000
+    block_erase_wear_std: float = 42.5000
+    vth_read_shift_mv: float = 35.0000
+    gc_free_superblocks_pct: float = 18.4000
+    controller_junction_c: float = 62.5000
+    ldpc_min_sum_iters: float = 4.2000
+    innovation_residual: float = 0.0
+    covariance_trace: float = 0.0025
+
+    def compute_frame_digest(self) -> str:
+        """Computes a deterministic SHA-256 frame integrity digest."""
