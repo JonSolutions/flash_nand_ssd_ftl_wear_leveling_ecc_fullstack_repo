@@ -33,3 +33,21 @@ CREATE TABLE IF NOT EXISTS nand_ftl_core.nvme_zns_zone_append_l2p_radix_ (
 CREATE INDEX IF NOT EXISTS idx_zns_zone_append_l2_sess_tm
     ON nand_ftl_core.nvme_zns_zone_append_l2p_radix_ (session_id, captured_at DESC);
 
+CREATE INDEX IF NOT EXISTS idx_zns_zone_append_l2_reg_gate
+    ON nand_ftl_core.nvme_zns_zone_append_l2p_radix_ (operational_regime, interlock_tripped)
+    WHERE interlock_tripped = TRUE;
+
+CREATE OR REPLACE VIEW nand_ftl_core.vw_zns_zone_append_l2p_radix__stats AS
+SELECT
+    session_id,
+    node_identifier,
+    COUNT(*) AS sample_count,
+    AVG(write_amplification_waf) AS mean_write_amplification_waf,
+    STDDEV_POP(write_amplification_waf) AS stddev_write_amplification_waf,
+    MIN(write_amplification_waf) AS min_write_amplification_waf,
+    MAX(write_amplification_waf) AS max_write_amplification_waf,
+    AVG(raw_bit_error_rber_ppm) AS mean_raw_bit_error_rber_ppm,
+    AVG(kalman_residual_norm) AS avg_residual_norm,
+    MAX(mahalanobis_gate_score) AS peak_mahalanobis_score,
+    SUM(CASE WHEN interlock_tripped THEN 1 ELSE 0 END) AS trip_events,
+    MAX(captured_at) AS latest_sample_at
