@@ -70,3 +70,9 @@ BEGIN
     END IF;
     NEW.updated_at := NOW();
     RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_zns_zone_append_l2_gate ON nand_ftl_core.nvme_zns_zone_append_l2p_radix_;
+CREATE TRIGGER trg_zns_zone_append_l2_gate
+    BEFORE INSERT OR UPDATE ON nand_ftl_core.nvme_zns_zone_append_l2p_radix_
