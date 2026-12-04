@@ -1,0 +1,9 @@
+//! Module: `cost_benefit_hot_cold_gc_victim_picker`
+//! Domain: Enterprise PCIe Gen5 NVMe ZNS Flash Translation Layer & Soft-Decision LD
+//! Purpose: Multi-stream write temperature K-means classifier and age-weighted cost-
+
+use std::collections::BTreeMap;
+
+pub const PAGE_SIZE_BYTES: f64 = 16384.000000;
+pub const PAGES_PER_BLOCK: f64 = 1536.000000;
+pub const TLC_BITS_PER_CELL: f64 = 3.000000;
