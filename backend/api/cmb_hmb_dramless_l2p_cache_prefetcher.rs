@@ -111,3 +111,17 @@ type RegimeT = CmbHmbDramlessL2pCachePrefetcherRegime;
 type PtT = CmbHmbDramlessL2pCachePrefetcherTrajectoryPoint;
 type FrameT = CmbHmbDramlessL2pCachePrefetcherTelemetryFrame;
 type DiagT = CmbHmbDramlessL2pCachePrefetcherDiagnostics;
+type TrajPt = CmbHmbDramlessL2pCachePrefetcherTrajectoryPoint;
+
+#[derive(Debug, Clone)]
+pub struct CmbHmbDramlessL2pCachePrefetcherEngine {
+    pub node_id: String,
+    pub damping_zeta: f64,
+    pub regime: CmbHmbDramlessL2pCachePrefetcherRegime,
+    pub state_vector: [f64; 8],
+    pub covariance_diag: [f64; 8],
+    pub history_window: Vec<f64>,
+    pub processed_frames: u64,
+    pub trip_latch_count: u64,
+    pub last_timestamp_sec: f64,
+}
