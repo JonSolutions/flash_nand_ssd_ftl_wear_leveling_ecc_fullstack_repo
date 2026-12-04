@@ -31,3 +31,7 @@ CREATE TABLE IF NOT EXISTS nand_ftl_core.nvme_thermal_throttling_nand_io (
 );
 
 CREATE INDEX IF NOT EXISTS idx_thermal_throttling_sess_tm
+    ON nand_ftl_core.nvme_thermal_throttling_nand_io (session_id, captured_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_thermal_throttling_reg_gate
+    ON nand_ftl_core.nvme_thermal_throttling_nand_io (operational_regime, interlock_tripped)
