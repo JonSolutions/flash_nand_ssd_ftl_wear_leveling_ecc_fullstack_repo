@@ -32,3 +32,37 @@ impl ArrheniusDataRetentionChargeLeakageRegime {
             Self::FailsafeInterlockLatched => "FAILSAFE_INTERLOCK_LATCHED",
         }
     }
+}
+
+#[derive(Debug, Clone)]
+pub struct ArrheniusDataRetentionChargeLeakageTelemetryFrame {
+    pub session_id: String,
+    pub node_id: String,
+    pub sequence_no: u64,
+    pub timestamp_sec: f64,
+    pub write_amplification_waf: f64,
+    pub raw_bit_error_rber_ppm: f64,
+    pub p99_99_read_latency_us: f64,
+    pub block_erase_wear_std: f64,
+    pub vth_read_shift_mv: f64,
+    pub gc_free_superblocks_pct: f64,
+    pub controller_junction_c: f64,
+    pub ldpc_min_sum_iters: f64,
+    pub innovation_residual: f64,
+    pub covariance_trace: f64,
+}
+
+impl ArrheniusDataRetentionChargeLeakageTelemetryFrame {
+    pub fn default_nominal(session_id: &str, node_id: &str, seq: u64) -> Self {
+        Self {
+            session_id: session_id.to_string(),
+            node_id: node_id.to_string(),
+            sequence_no: seq,
+            timestamp_sec: 1700000000.0 + (seq as f64) * 0.02,
+            write_amplification_waf: 1.3800,
+            raw_bit_error_rber_ppm: 420.0000,
+            p99_99_read_latency_us: 68.0000,
+            block_erase_wear_std: 42.5000,
+            vth_read_shift_mv: 35.0000,
+            gc_free_superblocks_pct: 18.4000,
+            controller_junction_c: 62.5000,
