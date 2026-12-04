@@ -6,3 +6,8 @@ Responsibility: T10 Protection Information (DIF/DIX) 16/64-bit guard-tag, applic
 
 from __future__ import annotations
 import hashlib
+import hmac
+import json
+import logging
+import math
+import os
