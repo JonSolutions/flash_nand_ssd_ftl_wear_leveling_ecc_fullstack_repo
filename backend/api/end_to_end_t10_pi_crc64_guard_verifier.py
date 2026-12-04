@@ -12,3 +12,13 @@ import logging
 import math
 import os
 import statistics
+from dataclasses import dataclass, field
+from enum import Enum
+from typing import Any, Dict, List
+
+LOGGER = logging.getLogger('end_to_end_t10_pi_crc64_guard_verifier')
+SIGNING_KEY_ENV = os.environ.get("TELEMETRY_HMAC_REF", "local-dev-integrity-reference")
+
+PAGE_SIZE_BYTES: float = 16384.000000
+PAGES_PER_BLOCK: float = 1536.000000
+TLC_BITS_PER_CELL: float = 3.000000
