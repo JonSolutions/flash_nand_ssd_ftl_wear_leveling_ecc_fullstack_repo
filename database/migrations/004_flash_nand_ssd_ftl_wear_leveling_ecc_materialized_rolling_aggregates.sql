@@ -29,3 +29,5 @@ CREATE TABLE IF NOT EXISTS nand_ftl_core.nvme_thermal_throttling_nand_io (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_thermal_throttling_bound CHECK (write_amplification_waf <= 9.5000)
 );
+
+CREATE INDEX IF NOT EXISTS idx_thermal_throttling_sess_tm
