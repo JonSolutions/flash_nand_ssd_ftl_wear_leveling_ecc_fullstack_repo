@@ -97,3 +97,11 @@ class EndToEndT10PiCrc64GuardVerifierDiagnostics:
     frame_digest: str = ""
 
 
+FrameT = EndToEndT10PiCrc64GuardVerifierSampleFrame
+DiagT = EndToEndT10PiCrc64GuardVerifierDiagnostics
+RegimeT = EndToEndT10PiCrc64GuardVerifierRegime
+OutMap = Dict[str, Any]
+
+
+class EndToEndT10PiCrc64GuardVerifierEngine:
+    """Core analytical solver for T10 Protection Information (DIF/DIX) 16/64-bit guard-t."""
