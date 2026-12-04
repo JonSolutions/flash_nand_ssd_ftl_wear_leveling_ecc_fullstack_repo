@@ -30,3 +30,4 @@ PCIE_GEN5_GT_S: float = 32.000000
 
 class TelemetrySmartLogPageWearForecasterRegime(Enum):
     """Operational state machine regime for deterministic domain solver."""
+    INITIALIZING_CALIBRATION = "INITIALIZING_CALIBRATION"
