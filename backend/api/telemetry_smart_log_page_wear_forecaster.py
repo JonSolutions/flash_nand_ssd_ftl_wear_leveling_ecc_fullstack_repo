@@ -31,3 +31,13 @@ PCIE_GEN5_GT_S: float = 32.000000
 class TelemetrySmartLogPageWearForecasterRegime(Enum):
     """Operational state machine regime for deterministic domain solver."""
     INITIALIZING_CALIBRATION = "INITIALIZING_CALIBRATION"
+    NOMINAL_CLOSED_LOOP = "NOMINAL_CLOSED_LOOP"
+    HIGH_GRADIENT_DAMPING = "HIGH_GRADIENT_DAMPING"
+    DEGRADED_COVARIANCE_HOLD = "DEGRADED_COVARIANCE_HOLD"
+    FAILSAFE_INTERLOCK_LATCHED = "FAILSAFE_INTERLOCK_LATCHED"
+
+
+@dataclass(frozen=True)
+class TelemetrySmartLogPageWearForecasterSampleFrame:
+    """Immutable telemetry and solver boundary frame."""
+    session_id: str
