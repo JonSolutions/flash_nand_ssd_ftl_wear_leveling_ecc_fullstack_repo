@@ -20,3 +20,4 @@ LOGGER = logging.getLogger('telemetry_smart_log_page_wear_forecaster')
 SIGNING_KEY_ENV = os.environ.get("TELEMETRY_HMAC_REF", "local-dev-integrity-reference")
 
 PAGE_SIZE_BYTES: float = 16384.000000
+PAGES_PER_BLOCK: float = 1536.000000
