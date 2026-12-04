@@ -21,3 +21,14 @@ pub enum ArrheniusDataRetentionChargeLeakageRegime {
     DegradedCovarianceHold,
     FailsafeInterlockLatched,
 }
+
+impl ArrheniusDataRetentionChargeLeakageRegime {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::InitializingCalibration => "INITIALIZING_CALIBRATION",
+            Self::NominalClosedLoop => "NOMINAL_CLOSED_LOOP",
+            Self::HighGradientDamping => "HIGH_GRADIENT_DAMPING",
+            Self::DegradedCovarianceHold => "DEGRADED_COVARIANCE_HOLD",
+            Self::FailsafeInterlockLatched => "FAILSAFE_INTERLOCK_LATCHED",
+        }
+    }
