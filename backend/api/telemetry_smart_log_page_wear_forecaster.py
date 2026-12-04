@@ -27,3 +27,6 @@ UBER_TARGET_CEILING: float = 0.000000
 LDPC_CODE_RATE: float = 0.914000
 OVERPROVISION_RATIO: float = 0.280000
 PCIE_GEN5_GT_S: float = 32.000000
+
+class TelemetrySmartLogPageWearForecasterRegime(Enum):
+    """Operational state machine regime for deterministic domain solver."""
