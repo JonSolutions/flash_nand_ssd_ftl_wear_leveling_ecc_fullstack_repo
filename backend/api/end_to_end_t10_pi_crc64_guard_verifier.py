@@ -30,3 +30,4 @@ PCIE_GEN5_GT_S: float = 32.000000
 
 class EndToEndT10PiCrc64GuardVerifierRegime(Enum):
     """Operational state machine regime for deterministic domain solver."""
+    INITIALIZING_CALIBRATION = "INITIALIZING_CALIBRATION"
