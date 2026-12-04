@@ -37,3 +37,4 @@ CREATE INDEX IF NOT EXISTS idx_multi_tenant_sr_io_reg_gate
     ON nand_ftl_core.nvme_multi_tenant_sr_iov_virtua (operational_regime, interlock_tripped)
     WHERE interlock_tripped = TRUE;
 
+CREATE OR REPLACE VIEW nand_ftl_core.vw_multi_tenant_sr_iov_virtua_stats AS
