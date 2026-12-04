@@ -107,3 +107,7 @@ pub struct CmbHmbDramlessL2pCachePrefetcherTrajectoryPoint {
     pub step_energy: f64,
 }
 
+type RegimeT = CmbHmbDramlessL2pCachePrefetcherRegime;
+type PtT = CmbHmbDramlessL2pCachePrefetcherTrajectoryPoint;
+type FrameT = CmbHmbDramlessL2pCachePrefetcherTelemetryFrame;
+type DiagT = CmbHmbDramlessL2pCachePrefetcherDiagnostics;
