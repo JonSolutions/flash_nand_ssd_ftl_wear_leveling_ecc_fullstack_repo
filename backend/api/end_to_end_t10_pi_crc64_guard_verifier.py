@@ -81,3 +81,19 @@ class EndToEndT10PiCrc64GuardVerifierSampleFrame:
             (self.controller_junction_c - 62.5000) / 84.0000,
             (self.ldpc_min_sum_iters - 4.2000) / 24.0000,
         ]
+
+
+@dataclass
+class EndToEndT10PiCrc64GuardVerifierDiagnostics:
+    """Diagnostic envelope returned after state estimation and safety audit."""
+    regime: str
+    lyapunov_energy: float
+    mahalanobis_distance: float
+    kalman_gain_norm: float
+    spectral_entropy: float
+    interlock_triggered: bool
+    violation_codes: List[str] = field(default_factory=list)
+    subsystem_attribution: Dict[str, float] = field(default_factory=dict)
+    frame_digest: str = ""
+
+
