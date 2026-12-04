@@ -23,3 +23,11 @@ CREATE TABLE IF NOT EXISTS nand_ftl_core.nvme_slc_pseudo_cache_folding_w (
     operational_regime VARCHAR(32) NOT NULL DEFAULT 'NOMINAL_LOCKED',
     interlock_tripped BOOLEAN NOT NULL DEFAULT FALSE,
     quality_bitmask INTEGER NOT NULL DEFAULT 255,
+    payload_digest_sha256 CHAR(64) NOT NULL,
+    telemetry_metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_slc_pseudo_cache_f_bound CHECK (write_amplification_waf <= 9.5000)
+);
+
+CREATE INDEX IF NOT EXISTS idx_slc_pseudo_cache_f_sess_tm
