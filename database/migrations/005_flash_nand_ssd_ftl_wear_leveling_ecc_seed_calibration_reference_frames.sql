@@ -29,3 +29,11 @@ CREATE TABLE IF NOT EXISTS nand_ftl_core.nvme_multi_tenant_sr_iov_virtua (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     CONSTRAINT chk_multi_tenant_sr_io_bound CHECK (write_amplification_waf <= 9.5000)
 );
+
+CREATE INDEX IF NOT EXISTS idx_multi_tenant_sr_io_sess_tm
+    ON nand_ftl_core.nvme_multi_tenant_sr_iov_virtua (session_id, captured_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_multi_tenant_sr_io_reg_gate
+    ON nand_ftl_core.nvme_multi_tenant_sr_iov_virtua (operational_regime, interlock_tripped)
+    WHERE interlock_tripped = TRUE;
+
