@@ -35,3 +35,13 @@ class EndToEndT10PiCrc64GuardVerifierRegime(Enum):
     HIGH_GRADIENT_DAMPING = "HIGH_GRADIENT_DAMPING"
     DEGRADED_COVARIANCE_HOLD = "DEGRADED_COVARIANCE_HOLD"
     FAILSAFE_INTERLOCK_LATCHED = "FAILSAFE_INTERLOCK_LATCHED"
+
+
+@dataclass(frozen=True)
+class EndToEndT10PiCrc64GuardVerifierSampleFrame:
+    """Immutable telemetry and solver boundary frame."""
+    session_id: str
+    node_id: str
+    sequence_no: int
+    timestamp_sec: float
+    write_amplification_waf: float = 1.3800
