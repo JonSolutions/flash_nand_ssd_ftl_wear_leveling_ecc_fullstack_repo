@@ -57,3 +57,4 @@ GROUP BY session_id, node_identifier;
 CREATE OR REPLACE FUNCTION nand_ftl_core.fn_zns_zone_append_l2p_radi_gate()
 RETURNS TRIGGER AS $$
 DECLARE
+    v_drift_ratio DOUBLE PRECISION;
