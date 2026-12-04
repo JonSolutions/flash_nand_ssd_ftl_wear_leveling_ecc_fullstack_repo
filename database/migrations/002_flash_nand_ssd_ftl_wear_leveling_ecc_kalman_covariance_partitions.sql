@@ -38,3 +38,19 @@ CREATE INDEX IF NOT EXISTS idx_program_disturb_re_reg_gate
     WHERE interlock_tripped = TRUE;
 
 CREATE OR REPLACE VIEW nand_ftl_core.vw_program_disturb_read_distu_stats AS
+SELECT
+    session_id,
+    node_identifier,
+    COUNT(*) AS sample_count,
+    AVG(write_amplification_waf) AS mean_write_amplification_waf,
+    STDDEV_POP(write_amplification_waf) AS stddev_write_amplification_waf,
+    MIN(write_amplification_waf) AS min_write_amplification_waf,
+    MAX(write_amplification_waf) AS max_write_amplification_waf,
+    AVG(raw_bit_error_rber_ppm) AS mean_raw_bit_error_rber_ppm,
+    AVG(kalman_residual_norm) AS avg_residual_norm,
+    MAX(mahalanobis_gate_score) AS peak_mahalanobis_score,
+    SUM(CASE WHEN interlock_tripped THEN 1 ELSE 0 END) AS trip_events,
+    MAX(captured_at) AS latest_sample_at
+FROM nand_ftl_core.nvme_program_disturb_read_distu
+GROUP BY session_id, node_identifier;
+
