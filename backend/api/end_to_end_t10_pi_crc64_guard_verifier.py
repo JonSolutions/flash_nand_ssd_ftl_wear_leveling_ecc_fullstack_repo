@@ -105,3 +105,7 @@ OutMap = Dict[str, Any]
 
 class EndToEndT10PiCrc64GuardVerifierEngine:
     """Core analytical solver for T10 Protection Information (DIF/DIX) 16/64-bit guard-t."""
+
+    def __init__(self, node_id: str, damping_zeta: float = 0.70710678) -> None:
+        self.node_id: str = node_id
+        self.damping_zeta: float = max(0.05, min(damping_zeta, 2.50))
