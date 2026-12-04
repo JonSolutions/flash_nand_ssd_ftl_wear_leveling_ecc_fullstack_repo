@@ -58,3 +58,15 @@ CREATE OR REPLACE FUNCTION nand_ftl_core.fn_zns_zone_append_l2p_radi_gate()
 RETURNS TRIGGER AS $$
 DECLARE
     v_drift_ratio DOUBLE PRECISION;
+    v_energy_norm DOUBLE PRECISION;
+BEGIN
+    v_drift_ratio := ABS(NEW.write_amplification_waf - 1.38) / NULLIF(3.8, 0.0);
+    v_energy_norm := SQRT(GREATEST(0.0, NEW.kalman_residual_norm * NEW.kalman_residual_norm));
+    IF v_drift_ratio > 0.92 OR NEW.mahalanobis_gate_score > 4.50 THEN
+        NEW.operational_regime := 'CRITICAL_EXCURSION_GUARD';
+        NEW.interlock_tripped := TRUE;
+    ELSIF v_drift_ratio > 0.65 THEN
+        NEW.operational_regime := 'DEGRADED_DAMPING_ACTIVE';
+    END IF;
+    NEW.updated_at := NOW();
+    RETURN NEW;
