@@ -8,3 +8,14 @@ SET search_path TO nand_ftl_core, public;
 
 -- Subsystem Table 1: MultiTenantSrIovVirtualFunctionQos
 -- Purpose: PCIe SR-IOV 64 Virtual Function IOPS and bandwidth token-bucket isolation enfo
+CREATE TABLE IF NOT EXISTS nand_ftl_core.nvme_multi_tenant_sr_iov_virtua (
+    record_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    session_id VARCHAR(64) NOT NULL,
+    node_identifier VARCHAR(64) NOT NULL,
+    sequence_number BIGINT NOT NULL CHECK (sequence_number >= 0),
+    captured_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    write_amplification_waf DOUBLE PRECISION NOT NULL DEFAULT 1.38,
+    raw_bit_error_rber_ppm DOUBLE PRECISION NOT NULL DEFAULT 420.0,
+    kalman_residual_norm DOUBLE PRECISION NOT NULL DEFAULT 0.0,
+    covariance_trace DOUBLE PRECISION NOT NULL DEFAULT 0.001,
+    mahalanobis_gate_score DOUBLE PRECISION NOT NULL DEFAULT 1.0,
