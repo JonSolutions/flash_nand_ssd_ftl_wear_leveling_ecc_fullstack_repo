@@ -6,3 +6,5 @@ BEGIN;
 CREATE SCHEMA IF NOT EXISTS nand_ftl_core;
 SET search_path TO nand_ftl_core, public;
 
+-- Subsystem Table 1: MultiTenantSrIovVirtualFunctionQos
+-- Purpose: PCIe SR-IOV 64 Virtual Function IOPS and bandwidth token-bucket isolation enfo
