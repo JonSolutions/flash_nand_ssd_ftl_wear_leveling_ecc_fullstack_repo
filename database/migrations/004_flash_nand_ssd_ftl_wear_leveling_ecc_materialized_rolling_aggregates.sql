@@ -39,3 +39,9 @@ CREATE INDEX IF NOT EXISTS idx_thermal_throttling_reg_gate
 
 CREATE OR REPLACE VIEW nand_ftl_core.vw_thermal_throttling_nand_io_stats AS
 SELECT
+    session_id,
+    node_identifier,
+    COUNT(*) AS sample_count,
+    AVG(write_amplification_waf) AS mean_write_amplification_waf,
+    STDDEV_POP(write_amplification_waf) AS stddev_write_amplification_waf,
+    MIN(write_amplification_waf) AS min_write_amplification_waf,
