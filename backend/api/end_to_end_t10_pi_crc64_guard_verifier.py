@@ -57,3 +57,14 @@ class EndToEndT10PiCrc64GuardVerifierSampleFrame:
 
     def compute_frame_digest(self) -> str:
         """Computes a deterministic SHA-256 frame integrity digest."""
+        m0 = self.write_amplification_waf
+        m1 = self.raw_bit_error_rber_ppm
+        payload = (
+            f"{self.session_id}:{self.node_id}:{self.sequence_no}:"
+            f"{self.timestamp_sec:.6f}:{m0:.6f}:{m1:.6f}"
+        )
+        return hmac.new(
+            SIGNING_KEY_ENV.encode("utf-8"),
+            payload.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()
