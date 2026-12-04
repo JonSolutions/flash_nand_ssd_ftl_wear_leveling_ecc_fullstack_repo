@@ -68,3 +68,5 @@ class EndToEndT10PiCrc64GuardVerifierSampleFrame:
             payload.encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()
+
+    def to_normalized_vector(self) -> List[float]:
