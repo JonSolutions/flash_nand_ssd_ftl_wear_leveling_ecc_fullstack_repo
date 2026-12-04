@@ -51,3 +51,9 @@ SELECT
     MAX(mahalanobis_gate_score) AS peak_mahalanobis_score,
     SUM(CASE WHEN interlock_tripped THEN 1 ELSE 0 END) AS trip_events,
     MAX(captured_at) AS latest_sample_at
+FROM nand_ftl_core.nvme_zns_zone_append_l2p_radix_
+GROUP BY session_id, node_identifier;
+
+CREATE OR REPLACE FUNCTION nand_ftl_core.fn_zns_zone_append_l2p_radi_gate()
+RETURNS TRIGGER AS $$
+DECLARE
