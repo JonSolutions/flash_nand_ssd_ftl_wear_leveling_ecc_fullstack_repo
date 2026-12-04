@@ -97,3 +97,13 @@ pub struct CmbHmbDramlessL2pCachePrefetcherDiagnostics {
     pub violation_codes: Vec<String>,
     pub subsystem_attribution: BTreeMap<String, f64>,
 }
+
+#[derive(Debug, Clone)]
+pub struct CmbHmbDramlessL2pCachePrefetcherTrajectoryPoint {
+    pub t_sec: f64,
+    pub primary_metric: f64,
+    pub secondary_metric: f64,
+    pub control_action: f64,
+    pub step_energy: f64,
+}
+
