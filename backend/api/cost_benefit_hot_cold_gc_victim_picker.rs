@@ -139,3 +139,11 @@ impl CostBenefitHotColdGcVictimPickerEngine {
             trip_latch_count: 0,
             last_timestamp_sec: 0.0,
         }
+    }
+
+    pub fn reset_estimator_state(&mut self, initial_bias: f64) -> f64 {
+        for i in 0..8 {
+            self.state_vector[i] = initial_bias * 0.1 * ((i + 1) as f64);
+            self.covariance_diag[i] = 0.015 * (1.0 + 0.05 * (i as f64));
+        }
+        self.history_window.clear();
