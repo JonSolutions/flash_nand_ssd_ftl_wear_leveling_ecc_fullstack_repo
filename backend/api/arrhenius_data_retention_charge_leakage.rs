@@ -155,3 +155,7 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         let dt = (frame.timestamp_sec - self.last_timestamp_sec).clamp(1e-4, 10.0);
         self.last_timestamp_sec = frame.timestamp_sec;
         let obs = frame.to_normalized_vector();
+        let process_q = 0.00045 * dt;
+        let meas_r = frame.covariance_trace.max(1e-5);
+        let mut gain_sq_sum = 0.0;
+        let mut maha_acc = 0.0;
