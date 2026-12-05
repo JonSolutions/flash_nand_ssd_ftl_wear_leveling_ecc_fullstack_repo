@@ -106,3 +106,10 @@ pub struct CostBenefitHotColdGcVictimPickerTrajectoryPoint {
     pub control_action: f64,
     pub step_energy: f64,
 }
+
+type RegimeT = CostBenefitHotColdGcVictimPickerRegime;
+type PtT = CostBenefitHotColdGcVictimPickerTrajectoryPoint;
+type FrameT = CostBenefitHotColdGcVictimPickerTelemetryFrame;
+type DiagT = CostBenefitHotColdGcVictimPickerDiagnostics;
+type TrajPt = CostBenefitHotColdGcVictimPickerTrajectoryPoint;
+
