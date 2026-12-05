@@ -159,3 +159,5 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         let meas_r = frame.covariance_trace.max(1e-5);
         let mut gain_sq_sum = 0.0;
         let mut maha_acc = 0.0;
+        for idx in 0..8 {
+            let decay = (-self.damping_zeta * dt * (1.0 + 0.08 * (idx as f64))).exp();
