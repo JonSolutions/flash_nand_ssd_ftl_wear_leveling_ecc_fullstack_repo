@@ -191,3 +191,7 @@ impl CostBenefitHotColdGcVictimPickerEngine {
             self.regime = CostBenefitHotColdGcVictimPickerRegime::NominalClosedLoop;
         }
         let mut attribution = BTreeMap::new();
+        let denom: f64 = obs.iter().map(|v| v.abs()).sum::<f64>() + 1e-6;
+        let m_scale: f64 = (1.0 + 0.05 * maha_dist) / denom;
+        attribution.insert("write_amplification_waf".to_string(), obs[0].abs() * m_scale);
+        attribution.insert("raw_bit_error_rber_ppm".to_string(), obs[1].abs() * m_scale);
