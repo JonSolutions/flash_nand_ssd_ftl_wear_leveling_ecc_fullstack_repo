@@ -126,3 +126,22 @@ pub struct ArrheniusDataRetentionChargeLeakageEngine {
     pub last_timestamp_sec: f64,
 }
 
+impl ArrheniusDataRetentionChargeLeakageEngine {
+    pub fn new(node_id: &str, damping_zeta: f64) -> Self {
+        Self {
+            node_id: node_id.to_string(),
+            damping_zeta: damping_zeta.clamp(0.05, 2.50),
+            regime: ArrheniusDataRetentionChargeLeakageRegime::InitializingCalibration,
+            state_vector: [0.0; 8],
+            covariance_diag: [0.015; 8],
+            history_window: Vec::with_capacity(128),
+            processed_frames: 0,
+            trip_latch_count: 0,
+            last_timestamp_sec: 0.0,
+        }
+    }
+
+    pub fn reset_estimator_state(&mut self, initial_bias: f64) -> f64 {
+        for i in 0..8 {
+            self.state_vector[i] = initial_bias * 0.1 * ((i + 1) as f64);
+            self.covariance_diag[i] = 0.015 * (1.0 + 0.05 * (i as f64));
