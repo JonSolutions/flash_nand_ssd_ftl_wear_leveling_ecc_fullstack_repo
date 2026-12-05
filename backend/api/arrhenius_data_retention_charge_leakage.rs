@@ -171,3 +171,7 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
             let joseph = omk * omk * pred_p + k_gain * k_gain * meas_r;
             self.covariance_diag[idx] = joseph.max(1e-7);
             gain_sq_sum += k_gain * k_gain;
+            maha_acc += (innov * innov) / s_cov;
+        }
+        let maha_dist = maha_acc.max(0.0).sqrt();
+        let lyapunov: f64 = self.state_vector.iter().map(|x| 0.5 * x * x).sum();
