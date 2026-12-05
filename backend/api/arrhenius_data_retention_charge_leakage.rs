@@ -111,3 +111,5 @@ type RegimeT = ArrheniusDataRetentionChargeLeakageRegime;
 type PtT = ArrheniusDataRetentionChargeLeakageTrajectoryPoint;
 type FrameT = ArrheniusDataRetentionChargeLeakageTelemetryFrame;
 type DiagT = ArrheniusDataRetentionChargeLeakageDiagnostics;
+type TrajPt = ArrheniusDataRetentionChargeLeakageTrajectoryPoint;
+
