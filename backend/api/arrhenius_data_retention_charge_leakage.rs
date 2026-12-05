@@ -175,3 +175,12 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         }
         let maha_dist = maha_acc.max(0.0).sqrt();
         let lyapunov: f64 = self.state_vector.iter().map(|x| 0.5 * x * x).sum();
+        self.history_window.push(lyapunov);
+        if self.history_window.len() > 128 {
+            self.history_window.remove(0);
+        }
+        self.processed_frames += 1;
+        let violations = self.evaluate_safety_bounds(frame, maha_dist, lyapunov);
+        let interlock = !violations.is_empty();
+        if interlock {
+            self.trip_latch_count += 1;
