@@ -106,3 +106,8 @@ pub struct ArrheniusDataRetentionChargeLeakageTrajectoryPoint {
     pub control_action: f64,
     pub step_energy: f64,
 }
+
+type RegimeT = ArrheniusDataRetentionChargeLeakageRegime;
+type PtT = ArrheniusDataRetentionChargeLeakageTrajectoryPoint;
+type FrameT = ArrheniusDataRetentionChargeLeakageTelemetryFrame;
+type DiagT = ArrheniusDataRetentionChargeLeakageDiagnostics;
