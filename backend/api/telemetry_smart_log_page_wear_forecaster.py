@@ -62,3 +62,9 @@ class TelemetrySmartLogPageWearForecasterSampleFrame:
         payload = (
             f"{self.session_id}:{self.node_id}:{self.sequence_no}:"
             f"{self.timestamp_sec:.6f}:{m0:.6f}:{m1:.6f}"
+        )
+        return hmac.new(
+            SIGNING_KEY_ENV.encode("utf-8"),
+            payload.encode("utf-8"),
+            hashlib.sha256,
+        ).hexdigest()
