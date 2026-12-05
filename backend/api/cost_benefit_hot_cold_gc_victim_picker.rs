@@ -164,3 +164,9 @@ impl CostBenefitHotColdGcVictimPickerEngine {
             let pred_x = self.state_vector[idx] * decay;
             let pred_p = self.covariance_diag[idx] * decay * decay + process_q;
             let innov = obs[idx] - pred_x;
+            let s_cov = pred_p + meas_r;
+            let k_gain = pred_p / s_cov;
+            self.state_vector[idx] = pred_x + k_gain * innov;
+            let omk = 1.0 - k_gain;
+            let joseph = omk * omk * pred_p + k_gain * k_gain * meas_r;
+            self.covariance_diag[idx] = joseph.max(1e-7);
