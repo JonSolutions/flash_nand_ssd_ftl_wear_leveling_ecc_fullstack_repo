@@ -201,3 +201,14 @@ impl CostBenefitHotColdGcVictimPickerEngine {
         attribution.insert("gc_free_superblocks_pct".to_string(), obs[5].abs() * m_scale);
         attribution.insert("controller_junction_c".to_string(), obs[6].abs() * m_scale);
         attribution.insert("ldpc_min_sum_iters".to_string(), obs[7].abs() * m_scale);
+        DiagT {
+            regime: self.regime,
+            lyapunov_energy: lyapunov,
+            mahalanobis_distance: maha_dist,
+            kalman_gain_norm: gain_sq_sum.sqrt(),
+            spectral_entropy: self.compute_spectral_entropy(),
+            interlock_triggered: interlock,
+            violation_codes: violations,
+            subsystem_attribution: attribution,
+        }
+    }
