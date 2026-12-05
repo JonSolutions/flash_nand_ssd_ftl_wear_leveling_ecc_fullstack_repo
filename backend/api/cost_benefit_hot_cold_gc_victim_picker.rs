@@ -21,3 +21,65 @@ pub enum CostBenefitHotColdGcVictimPickerRegime {
     DegradedCovarianceHold,
     FailsafeInterlockLatched,
 }
+
+impl CostBenefitHotColdGcVictimPickerRegime {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            Self::InitializingCalibration => "INITIALIZING_CALIBRATION",
+            Self::NominalClosedLoop => "NOMINAL_CLOSED_LOOP",
+            Self::HighGradientDamping => "HIGH_GRADIENT_DAMPING",
+            Self::DegradedCovarianceHold => "DEGRADED_COVARIANCE_HOLD",
+            Self::FailsafeInterlockLatched => "FAILSAFE_INTERLOCK_LATCHED",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct CostBenefitHotColdGcVictimPickerTelemetryFrame {
+    pub session_id: String,
+    pub node_id: String,
+    pub sequence_no: u64,
+    pub timestamp_sec: f64,
+    pub write_amplification_waf: f64,
+    pub raw_bit_error_rber_ppm: f64,
+    pub p99_99_read_latency_us: f64,
+    pub block_erase_wear_std: f64,
+    pub vth_read_shift_mv: f64,
+    pub gc_free_superblocks_pct: f64,
+    pub controller_junction_c: f64,
+    pub ldpc_min_sum_iters: f64,
+    pub innovation_residual: f64,
+    pub covariance_trace: f64,
+}
+
+impl CostBenefitHotColdGcVictimPickerTelemetryFrame {
+    pub fn default_nominal(session_id: &str, node_id: &str, seq: u64) -> Self {
+        Self {
+            session_id: session_id.to_string(),
+            node_id: node_id.to_string(),
+            sequence_no: seq,
+            timestamp_sec: 1700000000.0 + (seq as f64) * 0.02,
+            write_amplification_waf: 1.3800,
+            raw_bit_error_rber_ppm: 420.0000,
+            p99_99_read_latency_us: 68.0000,
+            block_erase_wear_std: 42.5000,
+            vth_read_shift_mv: 35.0000,
+            gc_free_superblocks_pct: 18.4000,
+            controller_junction_c: 62.5000,
+            ldpc_min_sum_iters: 4.2000,
+            innovation_residual: 0.0,
+            covariance_trace: 0.0025,
+        }
+    }
+
+    pub fn to_normalized_vector(&self) -> [f64; 8] {
+        [
+            (self.write_amplification_waf - 1.3800) / 3.8000,
+            (self.raw_bit_error_rber_ppm - 420.0000) / 3200.0000,
+            (self.p99_99_read_latency_us - 68.0000) / 280.0000,
+            (self.block_erase_wear_std - 42.5000) / 380.0000,
+            (self.vth_read_shift_mv - 35.0000) / 290.0000,
+            (self.gc_free_superblocks_pct - 18.4000) / 5.0000,
+            (self.controller_junction_c - 62.5000) / 84.0000,
+            (self.ldpc_min_sum_iters - 4.2000) / 24.0000,
+        ]
