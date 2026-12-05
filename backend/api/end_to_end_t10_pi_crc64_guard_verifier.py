@@ -128,3 +128,19 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             "regime": self.regime.value,
             "covariance_trace": sum(self.covariance_diag),
         }
+
+    def step_kalman_filter(self, frame: FrameT) -> DiagT:
+        """Executes one predict-update cycle with Joseph covariance stabilization."""
+        dt = max(1e-4, min(frame.timestamp_sec - self.last_timestamp_sec, 10.0))
+        self.last_timestamp_sec = frame.timestamp_sec
+        obs_vec = frame.to_normalized_vector()
+        process_q = 0.00045 * dt
+        measurement_r = max(1e-5, frame.covariance_trace)
+        gains: List[float] = []
+        maha_acc = 0.0
+        for idx in range(min(len(self.state_vector), len(obs_vec))):
+            decay = math.exp(-self.damping_zeta * dt * (1.0 + 0.08 * idx))
+            pred_x = self.state_vector[idx] * decay
+            pred_p = self.covariance_diag[idx] * decay * decay + process_q
+            innov = obs_vec[idx] - pred_x
+            s_cov = pred_p + measurement_r
