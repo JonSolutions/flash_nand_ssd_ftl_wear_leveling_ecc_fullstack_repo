@@ -196,3 +196,4 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         attribution.insert("write_amplification_waf".to_string(), obs[0].abs() * m_scale);
         attribution.insert("raw_bit_error_rber_ppm".to_string(), obs[1].abs() * m_scale);
         attribution.insert("p99_99_read_latency_us".to_string(), obs[2].abs() * m_scale);
+        attribution.insert("block_erase_wear_std".to_string(), obs[3].abs() * m_scale);
