@@ -162,3 +162,4 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
         for idx in 0..8 {
             let decay = (-self.damping_zeta * dt * (1.0 + 0.08 * (idx as f64))).exp();
             let pred_x = self.state_vector[idx] * decay;
+            let pred_p = self.covariance_diag[idx] * decay * decay + process_q;
