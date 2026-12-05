@@ -148,3 +148,11 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             self.state_vector[idx] = pred_x + k_gain * innov
             omk = 1.0 - k_gain
             joseph = omk * omk * pred_p + k_gain * k_gain * measurement_r
+            self.covariance_diag[idx] = max(1e-7, joseph)
+            gains.append(k_gain)
+            maha_acc += (innov * innov) / s_cov
+        maha_dist = math.sqrt(max(0.0, maha_acc))
+        lyapunov = sum(x * x for x in self.state_vector) * 0.5
+        self.history_window.append(lyapunov)
+        if len(self.history_window) > 128:
+            self.history_window.pop(0)
