@@ -182,3 +182,11 @@ impl CostBenefitHotColdGcVictimPickerEngine {
         self.processed_frames += 1;
         let violations = self.evaluate_safety_bounds(frame, maha_dist, lyapunov);
         let interlock = !violations.is_empty();
+        if interlock {
+            self.trip_latch_count += 1;
+            self.regime = CostBenefitHotColdGcVictimPickerRegime::FailsafeInterlockLatched;
+        } else if maha_dist > 2.65 {
+            self.regime = CostBenefitHotColdGcVictimPickerRegime::HighGradientDamping;
+        } else {
+            self.regime = CostBenefitHotColdGcVictimPickerRegime::NominalClosedLoop;
+        }
