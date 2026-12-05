@@ -212,3 +212,9 @@ impl CostBenefitHotColdGcVictimPickerEngine {
             subsystem_attribution: attribution,
         }
     }
+
+    fn evaluate_safety_bounds(&self, frame: &FrameT, maha: f64, lyap: f64) -> Vec<String> {
+        let mut codes = Vec::new();
+        if maha > 4.25 {
+            codes.push("MAHALANOBIS_INNOVATION_GATE_EXCEEDED".to_string());
+        }
