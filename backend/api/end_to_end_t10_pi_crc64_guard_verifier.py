@@ -166,3 +166,4 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             self.regime = RegimeT.HIGH_GRADIENT_DAMPING
         else:
             self.regime = RegimeT.NOMINAL_CLOSED_LOOP
+        entropy = self._compute_window_spectral_entropy()
