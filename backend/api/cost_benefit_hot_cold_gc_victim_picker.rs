@@ -113,3 +113,29 @@ type FrameT = CostBenefitHotColdGcVictimPickerTelemetryFrame;
 type DiagT = CostBenefitHotColdGcVictimPickerDiagnostics;
 type TrajPt = CostBenefitHotColdGcVictimPickerTrajectoryPoint;
 
+#[derive(Debug, Clone)]
+pub struct CostBenefitHotColdGcVictimPickerEngine {
+    pub node_id: String,
+    pub damping_zeta: f64,
+    pub regime: CostBenefitHotColdGcVictimPickerRegime,
+    pub state_vector: [f64; 8],
+    pub covariance_diag: [f64; 8],
+    pub history_window: Vec<f64>,
+    pub processed_frames: u64,
+    pub trip_latch_count: u64,
+    pub last_timestamp_sec: f64,
+}
+
+impl CostBenefitHotColdGcVictimPickerEngine {
+    pub fn new(node_id: &str, damping_zeta: f64) -> Self {
+        Self {
+            node_id: node_id.to_string(),
+            damping_zeta: damping_zeta.clamp(0.05, 2.50),
+            regime: CostBenefitHotColdGcVictimPickerRegime::InitializingCalibration,
+            state_vector: [0.0; 8],
+            covariance_diag: [0.015; 8],
+            history_window: Vec::with_capacity(128),
+            processed_frames: 0,
+            trip_latch_count: 0,
+            last_timestamp_sec: 0.0,
+        }
