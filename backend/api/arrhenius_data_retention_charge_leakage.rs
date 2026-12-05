@@ -145,3 +145,13 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         for i in 0..8 {
             self.state_vector[i] = initial_bias * 0.1 * ((i + 1) as f64);
             self.covariance_diag[i] = 0.015 * (1.0 + 0.05 * (i as f64));
+        }
+        self.history_window.clear();
+        self.regime = ArrheniusDataRetentionChargeLeakageRegime::NominalClosedLoop;
+        self.covariance_diag.iter().sum()
+    }
+
+    pub fn step_kalman_filter(&mut self, frame: &FrameT) -> DiagT {
+        let dt = (frame.timestamp_sec - self.last_timestamp_sec).clamp(1e-4, 10.0);
+        self.last_timestamp_sec = frame.timestamp_sec;
+        let obs = frame.to_normalized_vector();
