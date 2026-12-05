@@ -68,3 +68,17 @@ class TelemetrySmartLogPageWearForecasterSampleFrame:
             payload.encode("utf-8"),
             hashlib.sha256,
         ).hexdigest()
+
+    def to_normalized_vector(self) -> List[float]:
+        """Projects domain metrics into a dimensionless state vector."""
+        return [
+            (self.write_amplification_waf - 1.3800) / 3.8000,
+            (self.raw_bit_error_rber_ppm - 420.0000) / 3200.0000,
+            (self.p99_99_read_latency_us - 68.0000) / 280.0000,
+            (self.block_erase_wear_std - 42.5000) / 380.0000,
+            (self.vth_read_shift_mv - 35.0000) / 290.0000,
+            (self.gc_free_superblocks_pct - 18.4000) / 5.0000,
+            (self.controller_junction_c - 62.5000) / 84.0000,
+            (self.ldpc_min_sum_iters - 4.2000) / 24.0000,
+        ]
+
