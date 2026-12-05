@@ -41,3 +41,9 @@ class TelemetrySmartLogPageWearForecasterRegime(Enum):
 class TelemetrySmartLogPageWearForecasterSampleFrame:
     """Immutable telemetry and solver boundary frame."""
     session_id: str
+    node_id: str
+    sequence_no: int
+    timestamp_sec: float
+    write_amplification_waf: float = 1.3800
+    raw_bit_error_rber_ppm: float = 420.0000
+    p99_99_read_latency_us: float = 68.0000
