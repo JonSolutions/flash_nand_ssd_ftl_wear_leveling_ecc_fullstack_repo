@@ -99,3 +99,10 @@ pub struct ArrheniusDataRetentionChargeLeakageDiagnostics {
 }
 
 #[derive(Debug, Clone)]
+pub struct ArrheniusDataRetentionChargeLeakageTrajectoryPoint {
+    pub t_sec: f64,
+    pub primary_metric: f64,
+    pub secondary_metric: f64,
+    pub control_action: f64,
+    pub step_energy: f64,
+}
