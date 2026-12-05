@@ -60,3 +60,5 @@ class TelemetrySmartLogPageWearForecasterSampleFrame:
         m0 = self.write_amplification_waf
         m1 = self.raw_bit_error_rber_ppm
         payload = (
+            f"{self.session_id}:{self.node_id}:{self.sequence_no}:"
+            f"{self.timestamp_sec:.6f}:{m0:.6f}:{m1:.6f}"
