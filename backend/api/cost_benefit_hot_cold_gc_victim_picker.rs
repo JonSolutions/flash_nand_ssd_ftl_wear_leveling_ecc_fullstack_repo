@@ -83,3 +83,17 @@ impl CostBenefitHotColdGcVictimPickerTelemetryFrame {
             (self.controller_junction_c - 62.5000) / 84.0000,
             (self.ldpc_min_sum_iters - 4.2000) / 24.0000,
         ]
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct CostBenefitHotColdGcVictimPickerDiagnostics {
+    pub regime: CostBenefitHotColdGcVictimPickerRegime,
+    pub lyapunov_energy: f64,
+    pub mahalanobis_distance: f64,
+    pub kalman_gain_norm: f64,
+    pub spectral_entropy: f64,
+    pub interlock_triggered: bool,
+    pub violation_codes: Vec<String>,
+    pub subsystem_attribution: BTreeMap<String, f64>,
+}
