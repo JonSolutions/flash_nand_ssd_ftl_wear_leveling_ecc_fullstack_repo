@@ -190,3 +190,4 @@ impl CostBenefitHotColdGcVictimPickerEngine {
         } else {
             self.regime = CostBenefitHotColdGcVictimPickerRegime::NominalClosedLoop;
         }
+        let mut attribution = BTreeMap::new();
