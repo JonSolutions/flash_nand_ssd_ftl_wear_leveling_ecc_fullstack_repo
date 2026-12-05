@@ -109,3 +109,11 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
     def __init__(self, node_id: str, damping_zeta: float = 0.70710678) -> None:
         self.node_id: str = node_id
         self.damping_zeta: float = max(0.05, min(damping_zeta, 2.50))
+        self.regime: RegimeT = RegimeT.INITIALIZING_CALIBRATION
+        self.state_vector: List[float] = [0.0 for _ in range(8)]
+        self.covariance_diag: List[float] = [0.015 for _ in range(8)]
+        self.history_window: List[float] = []
+        self.processed_frames: int = 0
+        self.trip_latch_count: int = 0
+        self.last_timestamp_sec: float = 0.0
+
