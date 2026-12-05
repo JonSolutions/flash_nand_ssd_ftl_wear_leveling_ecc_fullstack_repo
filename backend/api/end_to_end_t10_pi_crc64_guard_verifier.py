@@ -117,3 +117,5 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         self.trip_latch_count: int = 0
         self.last_timestamp_sec: float = 0.0
 
+    def reset_estimator_state(self, initial_bias: float = 0.0) -> Dict[str, Any]:
+        """Re-initializes the state vector and diagonal covariance matrix."""
