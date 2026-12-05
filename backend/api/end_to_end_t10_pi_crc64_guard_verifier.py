@@ -144,3 +144,7 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             pred_p = self.covariance_diag[idx] * decay * decay + process_q
             innov = obs_vec[idx] - pred_x
             s_cov = pred_p + measurement_r
+            k_gain = pred_p / s_cov
+            self.state_vector[idx] = pred_x + k_gain * innov
+            omk = 1.0 - k_gain
+            joseph = omk * omk * pred_p + k_gain * k_gain * measurement_r
