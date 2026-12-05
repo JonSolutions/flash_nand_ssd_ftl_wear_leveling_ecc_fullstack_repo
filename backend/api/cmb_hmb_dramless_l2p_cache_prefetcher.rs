@@ -147,3 +147,9 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
             self.covariance_diag[i] = 0.015 * (1.0 + 0.05 * (i as f64));
         }
         self.history_window.clear();
+        self.regime = CmbHmbDramlessL2pCachePrefetcherRegime::NominalClosedLoop;
+        self.covariance_diag.iter().sum()
+    }
+
+    pub fn step_kalman_filter(&mut self, frame: &FrameT) -> DiagT {
+        let dt = (frame.timestamp_sec - self.last_timestamp_sec).clamp(1e-4, 10.0);
