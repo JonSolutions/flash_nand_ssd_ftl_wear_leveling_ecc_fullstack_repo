@@ -184,3 +184,10 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         let interlock = !violations.is_empty();
         if interlock {
             self.trip_latch_count += 1;
+            self.regime = ArrheniusDataRetentionChargeLeakageRegime::FailsafeInterlockLatched;
+        } else if maha_dist > 2.65 {
+            self.regime = ArrheniusDataRetentionChargeLeakageRegime::HighGradientDamping;
+        } else {
+            self.regime = ArrheniusDataRetentionChargeLeakageRegime::NominalClosedLoop;
+        }
+        let mut attribution = BTreeMap::new();
