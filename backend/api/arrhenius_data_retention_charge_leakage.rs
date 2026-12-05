@@ -113,3 +113,15 @@ type FrameT = ArrheniusDataRetentionChargeLeakageTelemetryFrame;
 type DiagT = ArrheniusDataRetentionChargeLeakageDiagnostics;
 type TrajPt = ArrheniusDataRetentionChargeLeakageTrajectoryPoint;
 
+#[derive(Debug, Clone)]
+pub struct ArrheniusDataRetentionChargeLeakageEngine {
+    pub node_id: String,
+    pub damping_zeta: f64,
+    pub regime: ArrheniusDataRetentionChargeLeakageRegime,
+    pub state_vector: [f64; 8],
+    pub covariance_diag: [f64; 8],
+    pub history_window: Vec<f64>,
+    pub processed_frames: u64,
+    pub trip_latch_count: u64,
+    pub last_timestamp_sec: f64,
+}
