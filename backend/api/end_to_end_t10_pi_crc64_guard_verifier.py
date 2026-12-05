@@ -167,3 +167,22 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         else:
             self.regime = RegimeT.NOMINAL_CLOSED_LOOP
         entropy = self._compute_window_spectral_entropy()
+        attribution = self._compute_attribution(frame, maha_dist)
+        return DiagT(
+            regime=self.regime.value,
+            lyapunov_energy=round(lyapunov, 6),
+            mahalanobis_distance=round(maha_dist, 6),
+            kalman_gain_norm=round(math.sqrt(sum(g * g for g in gains)), 6),
+            spectral_entropy=round(entropy, 6),
+            interlock_triggered=interlock,
+            violation_codes=violations,
+            subsystem_attribution=attribution,
+            frame_digest=frame.compute_frame_digest(),
+        )
+
+    def _evaluate_safety_bounds(self, frame: FrameT, maha: float, lyap: float) -> List[str]:
+        """Checks physical domain invariants and returns active trip codes."""
+        codes: List[str] = []
+        if maha > 4.25:
+            codes.append("MAHALANOBIS_INNOVATION_GATE_EXCEEDED")
+        if lyap > 3.80:
