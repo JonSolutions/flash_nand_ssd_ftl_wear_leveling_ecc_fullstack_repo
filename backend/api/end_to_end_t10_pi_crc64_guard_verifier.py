@@ -122,3 +122,9 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         self.state_vector = [initial_bias * (0.1 * (i + 1)) for i in range(8)]
         self.covariance_diag = [0.015 * (1.0 + 0.05 * i) for i in range(8)]
         self.history_window.clear()
+        self.regime = RegimeT.NOMINAL_CLOSED_LOOP
+        return {
+            "node_id": self.node_id,
+            "regime": self.regime.value,
+            "covariance_trace": sum(self.covariance_diag),
+        }
