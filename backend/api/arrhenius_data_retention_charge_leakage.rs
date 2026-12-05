@@ -66,3 +66,7 @@ impl ArrheniusDataRetentionChargeLeakageTelemetryFrame {
             vth_read_shift_mv: 35.0000,
             gc_free_superblocks_pct: 18.4000,
             controller_junction_c: 62.5000,
+            ldpc_min_sum_iters: 4.2000,
+            innovation_residual: 0.0,
+            covariance_trace: 0.0025,
+        }
