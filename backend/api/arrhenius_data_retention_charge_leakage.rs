@@ -125,3 +125,4 @@ pub struct ArrheniusDataRetentionChargeLeakageEngine {
     pub trip_latch_count: u64,
     pub last_timestamp_sec: f64,
 }
+
