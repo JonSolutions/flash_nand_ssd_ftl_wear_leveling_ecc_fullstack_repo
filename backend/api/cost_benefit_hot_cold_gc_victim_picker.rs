@@ -233,3 +233,8 @@ impl CostBenefitHotColdGcVictimPickerEngine {
         }
         let total_e: f64 = self.history_window.iter().map(|v| v.abs() + 1e-9).sum();
         let mut raw_h = 0.0;
+        for v in &self.history_window {
+            let p = (v.abs() + 1e-9) / total_e;
+            raw_h -= p * p.ln();
+        }
+        raw_h / (self.history_window.len() as f64).ln().max(1e-6)
