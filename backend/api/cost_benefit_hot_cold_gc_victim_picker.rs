@@ -246,3 +246,13 @@ impl CostBenefitHotColdGcVictimPickerEngine {
         let mut primary_val = frame.write_amplification_waf;
         let mut secondary_val = frame.raw_bit_error_rber_ppm;
         let mut trajectory = Vec::with_capacity(steps);
+        for step_no in 0..steps {
+            let t_cur = ((step_no + 1) as f64) * dt_step;
+            let err_a = (primary_val - 1.3800) / 3.8000;
+            let err_b = (secondary_val - 420.0000) / 3200.0000;
+            let harmonic = (0.35 * t_cur).sin() * (-0.08 * t_cur).exp();
+            let damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic;
+            primary_val += damping_force * 0.1690 * dt_step;
+            secondary_val -= damping_force * 12.6500 * dt_step;
+            let step_energy = 0.5 * (err_a * err_a + err_b * err_b) * dt_step;
+            trajectory.push(TrajPt {
