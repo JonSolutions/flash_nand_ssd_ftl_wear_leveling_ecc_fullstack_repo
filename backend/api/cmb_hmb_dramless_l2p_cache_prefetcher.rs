@@ -227,3 +227,18 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
         codes
     }
 
+    fn compute_spectral_entropy(&self) -> f64 {
+        if self.history_window.len() < 4 {
+            return 0.0;
+        }
+        let total_e: f64 = self.history_window.iter().map(|v| v.abs() + 1e-9).sum();
+        let mut raw_h = 0.0;
+        for v in &self.history_window {
+            let p = (v.abs() + 1e-9) / total_e;
+            raw_h -= p * p.ln();
+        }
+        raw_h / (self.history_window.len() as f64).ln().max(1e-6)
+    }
+
+    pub fn solve_open_block_time_to_close_dwell(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
