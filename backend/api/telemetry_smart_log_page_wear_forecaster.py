@@ -102,3 +102,11 @@ DiagT = TelemetrySmartLogPageWearForecasterDiagnostics
 RegimeT = TelemetrySmartLogPageWearForecasterRegime
 OutMap = Dict[str, Any]
 
+
+class TelemetrySmartLogPageWearForecasterEngine:
+    """Core analytical solver for NVMe 2.0 Log Page 02h/06h media wear percentage, WAF t."""
+
+    def __init__(self, node_id: str, damping_zeta: float = 0.70710678) -> None:
+        self.node_id: str = node_id
+        self.damping_zeta: float = max(0.05, min(damping_zeta, 2.50))
+        self.regime: RegimeT = RegimeT.INITIALIZING_CALIBRATION
