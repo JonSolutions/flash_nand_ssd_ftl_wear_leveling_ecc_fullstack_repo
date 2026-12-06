@@ -212,3 +212,11 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         denom = sum(abs(v) for v in vec) + 1e-6
         return {
             "write_amplification_waf": round(abs(vec[0]) / denom * (1.0 + 0.05 * maha), 6),
+            "raw_bit_error_rber_ppm": round(abs(vec[1]) / denom * (1.0 + 0.05 * maha), 6),
+            "p99_99_read_latency_us": round(abs(vec[2]) / denom * (1.0 + 0.05 * maha), 6),
+            "block_erase_wear_std": round(abs(vec[3]) / denom * (1.0 + 0.05 * maha), 6),
+            "vth_read_shift_mv": round(abs(vec[4]) / denom * (1.0 + 0.05 * maha), 6),
+            "gc_free_superblocks_pct": round(abs(vec[5]) / denom * (1.0 + 0.05 * maha), 6),
+            "controller_junction_c": round(abs(vec[6]) / denom * (1.0 + 0.05 * maha), 6),
+            "ldpc_min_sum_iters": round(abs(vec[7]) / denom * (1.0 + 0.05 * maha), 6),
+        }
