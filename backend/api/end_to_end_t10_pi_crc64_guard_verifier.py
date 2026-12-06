@@ -224,3 +224,17 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
     def solve_zns_zone_append_l2p_radix_mapper(self, frame: FrameT, h_sec: float = 12.0) -> OutMap:
         """Coupled solver with ZnsZoneAppendL2pRadixMapper."""
         steps = max(4, min(int(h_sec * 2.0), 32))
+        dt_step = h_sec / float(steps)
+        primary_val = frame.write_amplification_waf
+        secondary_val = frame.raw_bit_error_rber_ppm
+        ref_const = PAGE_SIZE_BYTES
+        trajectory: List[Dict[str, float]] = []
+        integral_cost = 0.0
+        peak_gradient = 0.0
+        phase_state = primary_val / max(1e-6, abs(ref_const))
+        for step_no in range(steps):
+            t_cur = (step_no + 1) * dt_step
+            err_a = (primary_val - 1.3800) / 3.8000
+            err_b = (secondary_val - 420.0000) / 3200.0000
+            harmonic = math.sin(0.35 * t_cur + phase_state) * math.exp(-0.08 * t_cur)
+            damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic
