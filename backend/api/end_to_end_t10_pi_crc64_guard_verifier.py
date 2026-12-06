@@ -204,3 +204,7 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         total_e = sum(abs(v) + 1e-9 for v in self.history_window)
         probs = [(abs(v) + 1e-9) / total_e for v in self.history_window]
         raw_h = -sum(p * math.log(p) for p in probs)
+        return raw_h / max(1e-6, math.log(len(probs)))
+
+    def _compute_attribution(self, frame: FrameT, maha: float) -> Dict[str, float]:
+        """Decomposes residual energy across coupled domain subsystems."""
