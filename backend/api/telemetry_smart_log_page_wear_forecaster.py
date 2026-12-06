@@ -90,3 +90,6 @@ class TelemetrySmartLogPageWearForecasterDiagnostics:
     lyapunov_energy: float
     mahalanobis_distance: float
     kalman_gain_norm: float
+    spectral_entropy: float
+    interlock_triggered: bool
+    violation_codes: List[str] = field(default_factory=list)
