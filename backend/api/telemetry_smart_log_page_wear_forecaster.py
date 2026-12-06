@@ -95,3 +95,10 @@ class TelemetrySmartLogPageWearForecasterDiagnostics:
     violation_codes: List[str] = field(default_factory=list)
     subsystem_attribution: Dict[str, float] = field(default_factory=dict)
     frame_digest: str = ""
+
+
+FrameT = TelemetrySmartLogPageWearForecasterSampleFrame
+DiagT = TelemetrySmartLogPageWearForecasterDiagnostics
+RegimeT = TelemetrySmartLogPageWearForecasterRegime
+OutMap = Dict[str, Any]
+
