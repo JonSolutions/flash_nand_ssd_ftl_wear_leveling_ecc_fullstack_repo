@@ -34,3 +34,21 @@ impl ProgramDisturbReadDisturbScrubberRegime {
     }
 }
 
+#[derive(Debug, Clone)]
+pub struct ProgramDisturbReadDisturbScrubberTelemetryFrame {
+    pub session_id: String,
+    pub node_id: String,
+    pub sequence_no: u64,
+    pub timestamp_sec: f64,
+    pub write_amplification_waf: f64,
+    pub raw_bit_error_rber_ppm: f64,
+    pub p99_99_read_latency_us: f64,
+    pub block_erase_wear_std: f64,
+    pub vth_read_shift_mv: f64,
+    pub gc_free_superblocks_pct: f64,
+    pub controller_junction_c: f64,
+    pub ldpc_min_sum_iters: f64,
+    pub innovation_residual: f64,
+    pub covariance_trace: f64,
+}
+
