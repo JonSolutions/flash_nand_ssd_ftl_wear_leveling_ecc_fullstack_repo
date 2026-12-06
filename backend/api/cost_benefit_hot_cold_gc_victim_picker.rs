@@ -238,3 +238,11 @@ impl CostBenefitHotColdGcVictimPickerEngine {
             raw_h -= p * p.ln();
         }
         raw_h / (self.history_window.len() as f64).ln().max(1e-6)
+    }
+
+    pub fn solve_dual_pool_dynamic_static_wear_(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
+        let mut primary_val = frame.write_amplification_waf;
+        let mut secondary_val = frame.raw_bit_error_rber_ppm;
+        let mut trajectory = Vec::with_capacity(steps);
