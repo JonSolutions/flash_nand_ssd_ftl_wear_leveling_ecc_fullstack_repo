@@ -238,3 +238,6 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             err_b = (secondary_val - 420.0000) / 3200.0000
             harmonic = math.sin(0.35 * t_cur + phase_state) * math.exp(-0.08 * t_cur)
             damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic
+            grad_mag = abs(damping_force) / dt_step
+            if grad_mag > peak_gradient:
+                peak_gradient = grad_mag
