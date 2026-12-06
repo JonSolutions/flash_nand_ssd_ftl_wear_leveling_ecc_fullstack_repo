@@ -240,3 +240,12 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         raw_h / (self.history_window.len() as f64).ln().max(1e-6)
     }
 
+    pub fn solve_ispp_incremental_step_pulse_pr(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
+        let mut primary_val = frame.write_amplification_waf;
+        let mut secondary_val = frame.raw_bit_error_rber_ppm;
+        let mut trajectory = Vec::with_capacity(steps);
+        for step_no in 0..steps {
+            let t_cur = ((step_no + 1) as f64) * dt_step;
+            let err_a = (primary_val - 1.3800) / 3.8000;
