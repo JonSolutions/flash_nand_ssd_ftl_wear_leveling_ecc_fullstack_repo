@@ -167,3 +167,7 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
             let s_cov = pred_p + meas_r;
             let k_gain = pred_p / s_cov;
             self.state_vector[idx] = pred_x + k_gain * innov;
+            let omk = 1.0 - k_gain;
+            let joseph = omk * omk * pred_p + k_gain * k_gain * meas_r;
+            self.covariance_diag[idx] = joseph.max(1e-7);
+            gain_sq_sum += k_gain * k_gain;
