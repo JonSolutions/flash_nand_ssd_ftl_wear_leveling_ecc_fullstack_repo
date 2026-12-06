@@ -187,3 +187,13 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
             self.regime = CmbHmbDramlessL2pCachePrefetcherRegime::FailsafeInterlockLatched;
         } else if maha_dist > 2.65 {
             self.regime = CmbHmbDramlessL2pCachePrefetcherRegime::HighGradientDamping;
+        } else {
+            self.regime = CmbHmbDramlessL2pCachePrefetcherRegime::NominalClosedLoop;
+        }
+        let mut attribution = BTreeMap::new();
+        let denom: f64 = obs.iter().map(|v| v.abs()).sum::<f64>() + 1e-6;
+        let m_scale: f64 = (1.0 + 0.05 * maha_dist) / denom;
+        attribution.insert("write_amplification_waf".to_string(), obs[0].abs() * m_scale);
+        attribution.insert("raw_bit_error_rber_ppm".to_string(), obs[1].abs() * m_scale);
+        attribution.insert("p99_99_read_latency_us".to_string(), obs[2].abs() * m_scale);
+        attribution.insert("block_erase_wear_std".to_string(), obs[3].abs() * m_scale);
