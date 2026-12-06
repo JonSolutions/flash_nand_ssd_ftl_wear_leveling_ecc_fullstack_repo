@@ -178,3 +178,6 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
         self.history_window.push(lyapunov);
         if self.history_window.len() > 128 {
             self.history_window.remove(0);
+        }
+        self.processed_frames += 1;
+        let violations = self.evaluate_safety_bounds(frame, maha_dist, lyapunov);
