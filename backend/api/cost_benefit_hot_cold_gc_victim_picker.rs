@@ -226,3 +226,10 @@ impl CostBenefitHotColdGcVictimPickerEngine {
         }
         codes
     }
+
+    fn compute_spectral_entropy(&self) -> f64 {
+        if self.history_window.len() < 4 {
+            return 0.0;
+        }
+        let total_e: f64 = self.history_window.iter().map(|v| v.abs() + 1e-9).sum();
+        let mut raw_h = 0.0;
