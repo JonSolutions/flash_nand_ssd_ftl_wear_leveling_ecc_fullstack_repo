@@ -181,3 +181,9 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
         }
         self.processed_frames += 1;
         let violations = self.evaluate_safety_bounds(frame, maha_dist, lyapunov);
+        let interlock = !violations.is_empty();
+        if interlock {
+            self.trip_latch_count += 1;
+            self.regime = CmbHmbDramlessL2pCachePrefetcherRegime::FailsafeInterlockLatched;
+        } else if maha_dist > 2.65 {
+            self.regime = CmbHmbDramlessL2pCachePrefetcherRegime::HighGradientDamping;
