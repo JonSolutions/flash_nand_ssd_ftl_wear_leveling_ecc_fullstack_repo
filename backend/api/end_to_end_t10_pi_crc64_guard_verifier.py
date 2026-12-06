@@ -208,3 +208,7 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
 
     def _compute_attribution(self, frame: FrameT, maha: float) -> Dict[str, float]:
         """Decomposes residual energy across coupled domain subsystems."""
+        vec = frame.to_normalized_vector()
+        denom = sum(abs(v) for v in vec) + 1e-6
+        return {
+            "write_amplification_waf": round(abs(vec[0]) / denom * (1.0 + 0.05 * maha), 6),
