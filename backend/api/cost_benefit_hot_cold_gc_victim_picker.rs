@@ -271,3 +271,6 @@ impl CostBenefitHotColdGcVictimPickerEngine {
         let dt_step = h_sec / (steps as f64);
         let mut primary_val = frame.raw_bit_error_rber_ppm;
         let mut secondary_val = frame.p99_99_read_latency_us;
+        let mut trajectory = Vec::with_capacity(steps);
+        for step_no in 0..steps {
+            let t_cur = ((step_no + 1) as f64) * dt_step;
