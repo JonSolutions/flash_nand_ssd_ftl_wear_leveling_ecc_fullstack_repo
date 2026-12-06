@@ -197,3 +197,10 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             codes.append("UPPER_CEILING_EXCEEDED_BLOCK_ERASE_WEAR_STD")
         return codes
 
+    def _compute_window_spectral_entropy(self) -> float:
+        """Calculates normalized Shannon energy entropy across the sliding window."""
+        if len(self.history_window) < 4:
+            return 0.0
+        total_e = sum(abs(v) + 1e-9 for v in self.history_window)
+        probs = [(abs(v) + 1e-9) / total_e for v in self.history_window]
+        raw_h = -sum(p * math.log(p) for p in probs)
