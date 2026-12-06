@@ -197,3 +197,21 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
         attribution.insert("raw_bit_error_rber_ppm".to_string(), obs[1].abs() * m_scale);
         attribution.insert("p99_99_read_latency_us".to_string(), obs[2].abs() * m_scale);
         attribution.insert("block_erase_wear_std".to_string(), obs[3].abs() * m_scale);
+        attribution.insert("vth_read_shift_mv".to_string(), obs[4].abs() * m_scale);
+        attribution.insert("gc_free_superblocks_pct".to_string(), obs[5].abs() * m_scale);
+        attribution.insert("controller_junction_c".to_string(), obs[6].abs() * m_scale);
+        attribution.insert("ldpc_min_sum_iters".to_string(), obs[7].abs() * m_scale);
+        DiagT {
+            regime: self.regime,
+            lyapunov_energy: lyapunov,
+            mahalanobis_distance: maha_dist,
+            kalman_gain_norm: gain_sq_sum.sqrt(),
+            spectral_entropy: self.compute_spectral_entropy(),
+            interlock_triggered: interlock,
+            violation_codes: violations,
+            subsystem_attribution: attribution,
+        }
+    }
+
+    fn evaluate_safety_bounds(&self, frame: &FrameT, maha: f64, lyap: f64) -> Vec<String> {
+        let mut codes = Vec::new();
