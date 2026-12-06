@@ -215,3 +215,15 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
 
     fn evaluate_safety_bounds(&self, frame: &FrameT, maha: f64, lyap: f64) -> Vec<String> {
         let mut codes = Vec::new();
+        if maha > 4.25 {
+            codes.push("MAHALANOBIS_INNOVATION_GATE_EXCEEDED".to_string());
+        }
+        if lyap > 3.80 {
+            codes.push("LYAPUNOV_ENERGY_DIVERGENCE_DETECTED".to_string());
+        }
+        if frame.write_amplification_waf > 4.3700 {
+            codes.push("UPPER_CEILING_EXCEEDED_WRITE_AMPLIFICATION_WAF".to_string());
+        }
+        codes
+    }
+
