@@ -220,3 +220,7 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             "controller_junction_c": round(abs(vec[6]) / denom * (1.0 + 0.05 * maha), 6),
             "ldpc_min_sum_iters": round(abs(vec[7]) / denom * (1.0 + 0.05 * maha), 6),
         }
+
+    def solve_zns_zone_append_l2p_radix_mapper(self, frame: FrameT, h_sec: float = 12.0) -> OutMap:
+        """Coupled solver with ZnsZoneAppendL2pRadixMapper."""
+        steps = max(4, min(int(h_sec * 2.0), 32))
