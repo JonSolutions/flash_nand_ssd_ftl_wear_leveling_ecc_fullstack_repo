@@ -248,3 +248,4 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
         let mut trajectory = Vec::with_capacity(steps);
         for step_no in 0..steps {
             let t_cur = ((step_no + 1) as f64) * dt_step;
+            let err_a = (primary_val - 1.3800) / 3.8000;
