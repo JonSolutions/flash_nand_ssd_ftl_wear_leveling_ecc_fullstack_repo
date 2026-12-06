@@ -110,3 +110,8 @@ class TelemetrySmartLogPageWearForecasterEngine:
         self.node_id: str = node_id
         self.damping_zeta: float = max(0.05, min(damping_zeta, 2.50))
         self.regime: RegimeT = RegimeT.INITIALIZING_CALIBRATION
+        self.state_vector: List[float] = [0.0 for _ in range(8)]
+        self.covariance_diag: List[float] = [0.015 for _ in range(8)]
+        self.history_window: List[float] = []
+        self.processed_frames: int = 0
+        self.trip_latch_count: int = 0
