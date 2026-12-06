@@ -115,3 +115,8 @@ class TelemetrySmartLogPageWearForecasterEngine:
         self.history_window: List[float] = []
         self.processed_frames: int = 0
         self.trip_latch_count: int = 0
+        self.last_timestamp_sec: float = 0.0
+
+    def reset_estimator_state(self, initial_bias: float = 0.0) -> Dict[str, Any]:
+        """Re-initializes the state vector and diagonal covariance matrix."""
+        self.state_vector = [initial_bias * (0.1 * (i + 1)) for i in range(8)]
