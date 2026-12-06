@@ -262,3 +262,12 @@ impl CostBenefitHotColdGcVictimPickerEngine {
                 control_action: damping_force,
                 step_energy,
             });
+        }
+        trajectory
+    }
+
+    pub fn solve_program_disturb_read_disturb_s(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
+        let mut primary_val = frame.raw_bit_error_rber_ppm;
+        let mut secondary_val = frame.p99_99_read_latency_us;
