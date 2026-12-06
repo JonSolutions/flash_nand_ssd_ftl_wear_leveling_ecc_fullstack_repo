@@ -93,3 +93,5 @@ class TelemetrySmartLogPageWearForecasterDiagnostics:
     spectral_entropy: float
     interlock_triggered: bool
     violation_codes: List[str] = field(default_factory=list)
+    subsystem_attribution: Dict[str, float] = field(default_factory=dict)
+    frame_digest: str = ""
