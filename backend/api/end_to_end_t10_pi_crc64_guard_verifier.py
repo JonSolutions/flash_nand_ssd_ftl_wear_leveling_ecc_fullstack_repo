@@ -186,3 +186,14 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         if maha > 4.25:
             codes.append("MAHALANOBIS_INNOVATION_GATE_EXCEEDED")
         if lyap > 3.80:
+            codes.append("LYAPUNOV_ENERGY_DIVERGENCE_DETECTED")
+        if frame.write_amplification_waf > 4.3700:
+            codes.append("UPPER_CEILING_EXCEEDED_WRITE_AMPLIFICATION_WAF")
+        if frame.raw_bit_error_rber_ppm > 3680.0000:
+            codes.append("UPPER_CEILING_EXCEEDED_RAW_BIT_ERROR_RBER_PPM")
+        if frame.p99_99_read_latency_us > 322.0000:
+            codes.append("UPPER_CEILING_EXCEEDED_P99_99_READ_LATENCY_US")
+        if frame.block_erase_wear_std > 437.0000:
+            codes.append("UPPER_CEILING_EXCEEDED_BLOCK_ERASE_WEAR_STD")
+        return codes
+
