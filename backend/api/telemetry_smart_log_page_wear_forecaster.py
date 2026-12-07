@@ -143,3 +143,11 @@ class TelemetrySmartLogPageWearForecasterEngine:
             pred_x = self.state_vector[idx] * decay
             pred_p = self.covariance_diag[idx] * decay * decay + process_q
             innov = obs_vec[idx] - pred_x
+            s_cov = pred_p + measurement_r
+            k_gain = pred_p / s_cov
+            self.state_vector[idx] = pred_x + k_gain * innov
+            omk = 1.0 - k_gain
+            joseph = omk * omk * pred_p + k_gain * k_gain * measurement_r
+            self.covariance_diag[idx] = max(1e-7, joseph)
+            gains.append(k_gain)
+            maha_acc += (innov * innov) / s_cov
