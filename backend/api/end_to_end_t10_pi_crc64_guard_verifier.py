@@ -320,3 +320,25 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         ref_const = TLC_BITS_PER_CELL
         trajectory: List[Dict[str, float]] = []
         integral_cost = 0.0
+        peak_gradient = 0.0
+        phase_state = primary_val / max(1e-6, abs(ref_const))
+        for step_no in range(steps):
+            t_cur = (step_no + 1) * dt_step
+            err_a = (primary_val - 68.0000) / 280.0000
+            err_b = (secondary_val - 42.5000) / 380.0000
+            harmonic = math.sin(0.35 * t_cur + phase_state) * math.exp(-0.08 * t_cur)
+            damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic
+            grad_mag = abs(damping_force) / dt_step
+            if grad_mag > peak_gradient:
+                peak_gradient = grad_mag
+            primary_val = primary_val + damping_force * 3.5000 * dt_step
+            secondary_val = secondary_val - damping_force * 1.3250 * dt_step
+            step_energy = 0.5 * (err_a * err_a + err_b * err_b) * dt_step
+            integral_cost += step_energy
+            trajectory.append({
+                "t_sec": round(t_cur, 3),
+                "p99_99_read_latency_us": round(primary_val, 5),
+                "block_erase_wear_std": round(secondary_val, 5),
+                "control_action": round(damping_force, 6),
+                "step_energy": round(step_energy, 6),
+            })
