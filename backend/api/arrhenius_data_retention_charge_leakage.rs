@@ -268,3 +268,12 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
 
     pub fn solve_slc_pseudo_cache_folding_water(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
         let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
+        let mut primary_val = frame.raw_bit_error_rber_ppm;
+        let mut secondary_val = frame.p99_99_read_latency_us;
+        let mut trajectory = Vec::with_capacity(steps);
+        for step_no in 0..steps {
+            let t_cur = ((step_no + 1) as f64) * dt_step;
+            let err_a = (primary_val - 420.0000) / 3200.0000;
+            let err_b = (secondary_val - 68.0000) / 280.0000;
+            let harmonic = (0.35 * t_cur).sin() * (-0.08 * t_cur).exp();
