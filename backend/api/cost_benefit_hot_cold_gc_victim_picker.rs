@@ -306,3 +306,11 @@ impl CostBenefitHotColdGcVictimPickerEngine {
             let damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic;
             primary_val += damping_force * 3.5000 * dt_step;
             secondary_val -= damping_force * 1.3250 * dt_step;
+            let step_energy = 0.5 * (err_a * err_a + err_b * err_b) * dt_step;
+            trajectory.push(TrajPt {
+                t_sec: t_cur,
+                primary_metric: primary_val,
+                secondary_metric: secondary_val,
+                control_action: damping_force,
+                step_energy,
+            });
