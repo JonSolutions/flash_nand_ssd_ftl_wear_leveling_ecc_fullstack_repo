@@ -136,3 +136,10 @@ class TelemetrySmartLogPageWearForecasterEngine:
         obs_vec = frame.to_normalized_vector()
         process_q = 0.00045 * dt
         measurement_r = max(1e-5, frame.covariance_trace)
+        gains: List[float] = []
+        maha_acc = 0.0
+        for idx in range(min(len(self.state_vector), len(obs_vec))):
+            decay = math.exp(-self.damping_zeta * dt * (1.0 + 0.08 * idx))
+            pred_x = self.state_vector[idx] * decay
+            pred_p = self.covariance_diag[idx] * decay * decay + process_q
+            innov = obs_vec[idx] - pred_x
