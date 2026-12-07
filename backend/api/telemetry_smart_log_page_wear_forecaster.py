@@ -158,3 +158,9 @@ class TelemetrySmartLogPageWearForecasterEngine:
             self.history_window.pop(0)
         self.processed_frames += 1
         violations = self._evaluate_safety_bounds(frame, maha_dist, lyapunov)
+        interlock = len(violations) > 0
+        if interlock:
+            self.trip_latch_count += 1
+            self.regime = RegimeT.FAILSAFE_INTERLOCK_LATCHED
+        elif maha_dist > 2.65:
+            self.regime = RegimeT.HIGH_GRADIENT_DAMPING
