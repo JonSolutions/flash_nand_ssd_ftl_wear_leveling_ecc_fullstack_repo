@@ -288,3 +288,12 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
                 control_action: damping_force,
                 step_energy,
             });
+        }
+        trajectory
+    }
+
+    pub fn solve_nvme_sq_cq_doorbell_weighted_a(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
+        let mut primary_val = frame.p99_99_read_latency_us;
+        let mut secondary_val = frame.block_erase_wear_std;
