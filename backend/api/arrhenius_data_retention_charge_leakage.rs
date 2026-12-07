@@ -277,3 +277,14 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
             let err_a = (primary_val - 420.0000) / 3200.0000;
             let err_b = (secondary_val - 68.0000) / 280.0000;
             let harmonic = (0.35 * t_cur).sin() * (-0.08 * t_cur).exp();
+            let damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic;
+            primary_val += damping_force * 21.1000 * dt_step;
+            secondary_val -= damping_force * 2.0900 * dt_step;
+            let step_energy = 0.5 * (err_a * err_a + err_b * err_b) * dt_step;
+            trajectory.push(TrajPt {
+                t_sec: t_cur,
+                primary_metric: primary_val,
+                secondary_metric: secondary_val,
+                control_action: damping_force,
+                step_energy,
+            });
