@@ -311,3 +311,12 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             "trajectory_preview": trajectory[:6],
         }
 
+    def solve_vth_gaussian_mixture_read_retry_(self, frame: FrameT, h_sec: float = 12.0) -> OutMap:
+        """Coupled solver with VthGaussianMixtureReadRetryTuner."""
+        steps = max(4, min(int(h_sec * 2.0), 32))
+        dt_step = h_sec / float(steps)
+        primary_val = frame.p99_99_read_latency_us
+        secondary_val = frame.block_erase_wear_std
+        ref_const = TLC_BITS_PER_CELL
+        trajectory: List[Dict[str, float]] = []
+        integral_cost = 0.0
