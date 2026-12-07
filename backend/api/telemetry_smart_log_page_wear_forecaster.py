@@ -182,3 +182,31 @@ class TelemetrySmartLogPageWearForecasterEngine:
 
     def _evaluate_safety_bounds(self, frame: FrameT, maha: float, lyap: float) -> List[str]:
         """Checks physical domain invariants and returns active trip codes."""
+        codes: List[str] = []
+        if maha > 4.25:
+            codes.append("MAHALANOBIS_INNOVATION_GATE_EXCEEDED")
+        if lyap > 3.80:
+            codes.append("LYAPUNOV_ENERGY_DIVERGENCE_DETECTED")
+        if frame.write_amplification_waf > 4.3700:
+            codes.append("UPPER_CEILING_EXCEEDED_WRITE_AMPLIFICATION_WAF")
+        if frame.raw_bit_error_rber_ppm > 3680.0000:
+            codes.append("UPPER_CEILING_EXCEEDED_RAW_BIT_ERROR_RBER_PPM")
+        if frame.p99_99_read_latency_us > 322.0000:
+            codes.append("UPPER_CEILING_EXCEEDED_P99_99_READ_LATENCY_US")
+        if frame.block_erase_wear_std > 437.0000:
+            codes.append("UPPER_CEILING_EXCEEDED_BLOCK_ERASE_WEAR_STD")
+        return codes
+
+    def _compute_window_spectral_entropy(self) -> float:
+        """Calculates normalized Shannon energy entropy across the sliding window."""
+        if len(self.history_window) < 4:
+            return 0.0
+        total_e = sum(abs(v) + 1e-9 for v in self.history_window)
+        probs = [(abs(v) + 1e-9) / total_e for v in self.history_window]
+        raw_h = -sum(p * math.log(p) for p in probs)
+        return raw_h / max(1e-6, math.log(len(probs)))
+
+    def _compute_attribution(self, frame: FrameT, maha: float) -> Dict[str, float]:
+        """Decomposes residual energy across coupled domain subsystems."""
+        vec = frame.to_normalized_vector()
+        denom = sum(abs(v) for v in vec) + 1e-6
