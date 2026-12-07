@@ -120,3 +120,19 @@ class TelemetrySmartLogPageWearForecasterEngine:
     def reset_estimator_state(self, initial_bias: float = 0.0) -> Dict[str, Any]:
         """Re-initializes the state vector and diagonal covariance matrix."""
         self.state_vector = [initial_bias * (0.1 * (i + 1)) for i in range(8)]
+        self.covariance_diag = [0.015 * (1.0 + 0.05 * i) for i in range(8)]
+        self.history_window.clear()
+        self.regime = RegimeT.NOMINAL_CLOSED_LOOP
+        return {
+            "node_id": self.node_id,
+            "regime": self.regime.value,
+            "covariance_trace": sum(self.covariance_diag),
+        }
+
+    def step_kalman_filter(self, frame: FrameT) -> DiagT:
+        """Executes one predict-update cycle with Joseph covariance stabilization."""
+        dt = max(1e-4, min(frame.timestamp_sec - self.last_timestamp_sec, 10.0))
+        self.last_timestamp_sec = frame.timestamp_sec
+        obs_vec = frame.to_normalized_vector()
+        process_q = 0.00045 * dt
+        measurement_r = max(1e-5, frame.covariance_trace)
