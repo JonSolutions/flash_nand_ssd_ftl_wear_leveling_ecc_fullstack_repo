@@ -266,3 +266,5 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
         trajectory
     }
 
+    pub fn solve_slc_pseudo_cache_folding_water(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
