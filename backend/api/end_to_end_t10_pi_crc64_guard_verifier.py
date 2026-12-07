@@ -342,3 +342,20 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
                 "control_action": round(damping_force, 6),
                 "step_energy": round(step_energy, 6),
             })
+        stability_margin = 1.0 / (1.0 + integral_cost + 0.1 * peak_gradient)
+        status_code = "OPTIMAL_CONVERGED" if stability_margin >= 0.45 else "BOUNDARY_SATURATED"
+        return {
+            "coupled_subsystem": "vth_gaussian_mixture_read_retry_tuner",
+            "node_id": self.node_id,
+            "status_code": status_code,
+            "integral_quadratic_cost": round(integral_cost, 6),
+            "peak_gradient_rate": round(peak_gradient, 6),
+            "stability_margin": round(stability_margin, 6),
+            "terminal_primary": round(primary_val, 5),
+            "terminal_secondary": round(secondary_val, 5),
+            "trajectory_preview": trajectory[:6],
+        }
+
+    def solve_cost_benefit_hot_cold_gc_victim_(self, frame: FrameT, h_sec: float = 12.0) -> OutMap:
+        """Coupled solver with CostBenefitHotColdGcVictimPicker."""
+        steps = max(4, min(int(h_sec * 2.0), 32))
