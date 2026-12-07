@@ -279,3 +279,11 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
         phase_state = primary_val / max(1e-6, abs(ref_const))
         for step_no in range(steps):
             t_cur = (step_no + 1) * dt_step
+            err_a = (primary_val - 420.0000) / 3200.0000
+            err_b = (secondary_val - 68.0000) / 280.0000
+            harmonic = math.sin(0.35 * t_cur + phase_state) * math.exp(-0.08 * t_cur)
+            damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic
+            grad_mag = abs(damping_force) / dt_step
+            if grad_mag > peak_gradient:
+                peak_gradient = grad_mag
+            primary_val = primary_val + damping_force * 21.1000 * dt_step
