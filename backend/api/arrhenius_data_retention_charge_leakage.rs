@@ -316,3 +316,15 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
             });
         }
         trajectory
+    }
+
+    pub fn solve_gc_suspend_preemptive_read_qos(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
+        let mut primary_val = frame.block_erase_wear_std;
+        let mut secondary_val = frame.vth_read_shift_mv;
+        let mut trajectory = Vec::with_capacity(steps);
+        for step_no in 0..steps {
+            let t_cur = ((step_no + 1) as f64) * dt_step;
+            let err_a = (primary_val - 42.5000) / 380.0000;
+            let err_b = (secondary_val - 35.0000) / 290.0000;
