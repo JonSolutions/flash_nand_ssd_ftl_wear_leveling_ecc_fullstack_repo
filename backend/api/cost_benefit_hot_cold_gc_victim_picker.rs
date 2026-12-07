@@ -288,3 +288,4 @@ impl CostBenefitHotColdGcVictimPickerEngine {
                 control_action: damping_force,
                 step_energy,
             });
+        }
