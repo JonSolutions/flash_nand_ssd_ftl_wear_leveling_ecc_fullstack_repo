@@ -301,3 +301,8 @@ impl CmbHmbDramlessL2pCachePrefetcherEngine {
         for step_no in 0..steps {
             let t_cur = ((step_no + 1) as f64) * dt_step;
             let err_a = (primary_val - 68.0000) / 280.0000;
+            let err_b = (secondary_val - 42.5000) / 380.0000;
+            let harmonic = (0.35 * t_cur).sin() * (-0.08 * t_cur).exp();
+            let damping_force = -self.damping_zeta * (0.65 * err_a + 0.35 * err_b) + 0.04 * harmonic;
+            primary_val += damping_force * 3.5000 * dt_step;
+            secondary_val -= damping_force * 1.3250 * dt_step;
