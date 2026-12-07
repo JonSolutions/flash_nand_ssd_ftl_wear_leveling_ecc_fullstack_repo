@@ -220,3 +220,17 @@ class TelemetrySmartLogPageWearForecasterEngine:
             "controller_junction_c": round(abs(vec[6]) / denom * (1.0 + 0.05 * maha), 6),
             "ldpc_min_sum_iters": round(abs(vec[7]) / denom * (1.0 + 0.05 * maha), 6),
         }
+
+    def solve_onfi_dqs_training_eye_diagram_ca(self, frame: FrameT, h_sec: float = 12.0) -> OutMap:
+        """Coupled solver with OnfiDqsTrainingEyeDiagramCalibrator."""
+        steps = max(4, min(int(h_sec * 2.0), 32))
+        dt_step = h_sec / float(steps)
+        primary_val = frame.write_amplification_waf
+        secondary_val = frame.raw_bit_error_rber_ppm
+        ref_const = PAGE_SIZE_BYTES
+        trajectory: List[Dict[str, float]] = []
+        integral_cost = 0.0
+        peak_gradient = 0.0
+        phase_state = primary_val / max(1e-6, abs(ref_const))
+        for step_no in range(steps):
+            t_cur = (step_no + 1) * dt_step
