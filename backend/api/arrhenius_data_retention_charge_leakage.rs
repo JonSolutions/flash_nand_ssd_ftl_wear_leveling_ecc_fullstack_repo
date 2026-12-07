@@ -262,3 +262,7 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
                 control_action: damping_force,
                 step_energy,
             });
+        }
+        trajectory
+    }
+
