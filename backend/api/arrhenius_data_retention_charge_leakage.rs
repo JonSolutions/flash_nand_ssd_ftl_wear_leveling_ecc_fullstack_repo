@@ -359,3 +359,16 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
             primary_val += damping_force * 1.8500 * dt_step;
             secondary_val -= damping_force * 0.6020 * dt_step;
             let step_energy = 0.5 * (err_a * err_a + err_b * err_b) * dt_step;
+            trajectory.push(TrajPt {
+                t_sec: t_cur,
+                primary_metric: primary_val,
+                secondary_metric: secondary_val,
+                control_action: damping_force,
+                step_energy,
+            });
+        }
+        trajectory
+    }
+
+    pub fn solve_open_block_time_to_close_dwell(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
