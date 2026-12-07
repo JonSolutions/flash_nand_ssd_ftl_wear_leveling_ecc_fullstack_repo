@@ -268,3 +268,14 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
 
     def solve_ldpc_normalized_min_sum_soft_dec(self, frame: FrameT, h_sec: float = 12.0) -> OutMap:
         """Coupled solver with LdpcNormalizedMinSumSoftDecoder."""
+        steps = max(4, min(int(h_sec * 2.0), 32))
+        dt_step = h_sec / float(steps)
+        primary_val = frame.raw_bit_error_rber_ppm
+        secondary_val = frame.p99_99_read_latency_us
+        ref_const = PAGES_PER_BLOCK
+        trajectory: List[Dict[str, float]] = []
+        integral_cost = 0.0
+        peak_gradient = 0.0
+        phase_state = primary_val / max(1e-6, abs(ref_const))
+        for step_no in range(steps):
+            t_cur = (step_no + 1) * dt_step
