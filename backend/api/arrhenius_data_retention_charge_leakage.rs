@@ -342,3 +342,11 @@ impl ArrheniusDataRetentionChargeLeakageEngine {
             });
         }
         trajectory
+    }
+
+    pub fn solve_cmb_hmb_dramless_l2p_cache_pre(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
+        let mut primary_val = frame.vth_read_shift_mv;
+        let mut secondary_val = frame.gc_free_superblocks_pct;
+        let mut trajectory = Vec::with_capacity(steps);
