@@ -241,3 +241,14 @@ class EndToEndT10PiCrc64GuardVerifierEngine:
             grad_mag = abs(damping_force) / dt_step
             if grad_mag > peak_gradient:
                 peak_gradient = grad_mag
+            primary_val = primary_val + damping_force * 0.1690 * dt_step
+            secondary_val = secondary_val - damping_force * 12.6500 * dt_step
+            step_energy = 0.5 * (err_a * err_a + err_b * err_b) * dt_step
+            integral_cost += step_energy
+            trajectory.append({
+                "t_sec": round(t_cur, 3),
+                "write_amplification_waf": round(primary_val, 5),
+                "raw_bit_error_rber_ppm": round(secondary_val, 5),
+                "control_action": round(damping_force, 6),
+                "step_energy": round(step_energy, 6),
+            })
