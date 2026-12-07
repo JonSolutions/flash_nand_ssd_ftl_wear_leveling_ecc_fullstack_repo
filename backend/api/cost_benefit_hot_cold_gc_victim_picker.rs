@@ -314,3 +314,10 @@ impl CostBenefitHotColdGcVictimPickerEngine {
                 control_action: damping_force,
                 step_energy,
             });
+        }
+        trajectory
+    }
+
+    pub fn solve_die_plane_interleaved_rain_par(&self, frame: &FrameT, h_sec: f64) -> Vec<TrajPt> {
+        let steps = ((h_sec * 2.0) as usize).clamp(4, 32);
+        let dt_step = h_sec / (steps as f64);
