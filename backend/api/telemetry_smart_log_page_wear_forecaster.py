@@ -151,3 +151,10 @@ class TelemetrySmartLogPageWearForecasterEngine:
             self.covariance_diag[idx] = max(1e-7, joseph)
             gains.append(k_gain)
             maha_acc += (innov * innov) / s_cov
+        maha_dist = math.sqrt(max(0.0, maha_acc))
+        lyapunov = sum(x * x for x in self.state_vector) * 0.5
+        self.history_window.append(lyapunov)
+        if len(self.history_window) > 128:
+            self.history_window.pop(0)
+        self.processed_frames += 1
+        violations = self._evaluate_safety_bounds(frame, maha_dist, lyapunov)
